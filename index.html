@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>رزومه پارسا 🚀</title>
+
+<style>
+/* ====== BASE ====== */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #0b1020;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    transition: 0.5s;
+}
+
+/* LIGHT MODE */
+body.light {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+/* ====== STARS BACKGROUND ====== */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.stars span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: move 10s linear infinite;
+}
+
+@keyframes move {
+    from {transform: translateY(0);}
+    to {transform: translateY(100vh);}
+}
+
+/* ====== HEADER ====== */
+header {
+    padding: 70px 20px;
+    background: linear-gradient(45deg, #4f46e5, #06b6d4);
+    box-shadow: 0 0 30px #06b6d4;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+/* typing effect */
+.typing {
+    font-size: 18px;
+    margin-top: 10px;
+    border-right: 2px solid white;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* ====== SECTIONS ====== */
+section {
+    padding: 40px 20px;
+}
+
+/* ====== SKILLS ====== */
+.skills span {
+    display: inline-block;
+    background: #1e293b;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #06b6d4;
+}
+
+/* ====== PROJECTS ====== */
+.card {
+    background: #111827;
+    width: 70%;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+    border: 1px solid #1f2937;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #06b6d4;
+}
+
+/* ====== BUTTON ====== */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #06b6d4;
+    color: black;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #06b6d4;
+}
+
+/* ====== FOOTER ====== */
+footer {
+    padding: 20px;
+    background: #020617;
+}
+
+/* ====== ANIMATION ====== */
+.fade {
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+    <h1>سلام 👋 من پارسا هستم</h1>
+    <div class="typing" id="typing"></div>
+</header>
+
+<button onclick="toggleTheme()">🌙 تغییر حالت</button>
+
+<section class="fade">
+    <h2>درباره من</h2>
+    <p>من عاشق برنامه‌نویسی هستم و دارم تبدیل به یه توسعه‌دهنده حرفه‌ای میشم 🚀</p>
+</section>
+
+<section class="skills fade">
+    <h2>مهارت‌ها</h2>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Python</span>
+</section>
+
+<section class="fade">
+    <h2>پروژه‌ها</h2>
+
+    <div class="card">
+        <h3>💻 ماشین حساب</h3>
+        <p>پروژه ساده با JS</p>
+    </div>
+
+    <div class="card">
+        <h3>🌐 سایت رزومه</h3>
+        <p>نسخه حرفه‌ای رزومه شخصی</p>
+    </div>
+</section>
+
+<section class="fade">
+    <h2>ارتباط با من</h2>
+    <button onclick="alert('پیامت ثبت شد 😎🔥')">ارسال پیام</button>
+</section>
+
+<footer>
+    <p>ساخته شده با عشق 💙 توسط پارسا</p>
+</footer>
+
+<script>
+/* ===== typing effect ===== */
+const text = "برنامه‌نویس در حال رشد 🚀 | عاشق وب و پایتون";
+let i = 0;
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 60);
+    }
+}
+typing();
+
+/* ===== theme toggle ===== */
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* ===== stars generator ===== */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 60; i++) {
+    let star = document.createElement("span");
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    stars.appendChild(star);
+}
+</script>
+
+</body>
+</html>
